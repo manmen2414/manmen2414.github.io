@@ -39,6 +39,14 @@ body {
   font-size: 20px;
 }
 
+h1 {
+  margin-top: 10px;
+  margin-bottom: 5px;
+}
+h2 {
+  margin-bottom: 5px;
+}
+
 :where(body.dark) button:active,
 :where(body:not(.dark)) button:active {
   border: 2px solid #77d;

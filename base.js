@@ -86,7 +86,7 @@ function genTopBar() {
   fetch("/components/topbar.htmltemplate").then(async (v) => {
     BODY.prepend(await v.text());
     /**@type {GeneratedTopBarEvent} */
-    const event = new Event("generatedTopBar", {cancelable: false});
+    const event = new Event("generatedTopBar", { cancelable: false });
     PageLoadEventTarget.dispatchEvent(event);
   });
 }
@@ -98,7 +98,7 @@ function genRightbar() {
   fetch("/components/rightbar.htmltemplate").then(async (v) => {
     BODY.prepend(await v.text());
     /**@type {GeneratedRightBarEvent} */
-    const event = new Event("generatedRightBar", {cancelable: false});
+    const event = new Event("generatedRightBar", { cancelable: false });
     PageLoadEventTarget.dispatchEvent(event);
   });
 }
@@ -117,7 +117,7 @@ function setTheme() {
   let nowIsDark = $("body").hasClass("dark");
   theme = nowIsDark ? "d" : "l";
   /**@type {ThemeloadEvent} */
-  const event = new Event("themeload", {cancelable: false});
+  const event = new Event("themeload", { cancelable: false });
   PageLoadEventTarget.dispatchEvent(event);
 }
 
@@ -134,7 +134,7 @@ function changeTheme(save = true) {
   }
   theme = nowIsDark ? "l" : "d";
   /**@type {ThemeloadEvent} */
-  const event = new Event("themeload", {cancelable: false});
+  const event = new Event("themeload", { cancelable: false });
   PageLoadEventTarget.dispatchEvent(event);
 }
 
@@ -219,7 +219,7 @@ async function translate(lang, targetElements = null) {
     translateLang = lang;
     translateJson.version = Version;
     /**@type {TranslateStartEvent} */
-    const startEvent = new Event("translateStart", {cancelable: true});
+    const startEvent = new Event("translateStart", { cancelable: true });
     if (!PageLoadEventTarget.dispatchEvent(startEvent)) {
       styledLog(`%c[!] Translate Canceled`, ["!C:black;!B:#c33;!PA:1px 3px"]);
       return;
@@ -236,6 +236,9 @@ async function translate(lang, targetElements = null) {
     ...$("p"),
     ...$("th"),
     ...$("td"),
+    ...$("h1"),
+    ...$("h2"),
+    ...$("h3"),
   ];
   const translates = !targetElements ? defaultTarget : targetElements;
 
@@ -256,7 +259,7 @@ async function translate(lang, targetElements = null) {
   });
   if (!targetElements) {
     /**@type {TranslateEndEvent} */
-    const endEvent = new Event("translateEnd", {cancelable: false});
+    const endEvent = new Event("translateEnd", { cancelable: false });
     PageLoadEventTarget.dispatchEvent(endEvent);
   }
 }
@@ -550,7 +553,7 @@ async function getVersion() {
   const json = await res.json();
   Version = json.version;
   /**@type {VersionloadEvent} */
-  const event = new Event("versionload", {cancelable: false});
+  const event = new Event("versionload", { cancelable: false });
   PageLoadEventTarget.dispatchEvent(event);
   return json.version;
 }
