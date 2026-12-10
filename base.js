@@ -9,7 +9,7 @@ let Version = "0.0.0";
 /**@type {Dictionary<string,string>} */
 let translateJson = {};
 let translateLang = "";
-/**@type {"d"|"l"} */
+/**@type {string} */
 let theme = "";
 /**@type {Set<string>} */
 const noTranslatedTexts = new Set();
@@ -103,19 +103,27 @@ function genRightbar() {
   });
 }
 
+const THEME_IDS = {
+  l: "light",
+  d: "dark",
+  wtf: "wtf",
+};
+
 /**
- * テーマをデバイス色、もしくはlocalStorage.m.themeに設定する。
+ * m.themeで定義されているテーマ (なければデバイスのデフォルト) を適用する。
  */
 function setTheme() {
-  const storage = getStorage("m.theme");
-  if (storage === "d") changeTheme();
-  if (!storage) {
-    const dark =
-      matchMedia && matchMedia("(prefers-color-scheme: dark)").matches;
-    if (dark) changeTheme();
-  }
-  let nowIsDark = $("body").hasClass("dark");
-  theme = nowIsDark ? "d" : "l";
+  /**@type {string} */
+  const storageTheme = getStorage("m.theme");
+  const isDefaultDark =
+    matchMedia && matchMedia("(prefers-color-scheme: dark)").matches;
+  const setTo = storageTheme ?? (isDefaultDark ? "d" : "l");
+  theme = setTo;
+
+  const bo = $("body");
+  bo.removeClass(Object.values(THEME_IDS).join(" "));
+  bo.addClass(THEME_IDS[theme] ?? THEME_IDS.l);
+
   /**@type {ThemeloadEvent} */
   const event = new Event("themeload", { cancelable: false });
   PageLoadEventTarget.dispatchEvent(event);
@@ -123,19 +131,26 @@ function setTheme() {
 
 /**
  * テーマを変更する。
+ * @param {string|null} to nullの場合はライトモードとダークモードを切り替える。
+ * @param {boolean?} save デフォルトでは保存する。
  */
-function changeTheme(save = true) {
-  const bo = $("body");
-  let nowIsDark = bo.hasClass("dark");
-  if (nowIsDark) $("body").removeClass("dark");
-  else $("body").addClass("dark");
-  if (save) {
-    setStorage("m.theme", nowIsDark ? "l" : "d");
+function changeTheme(to = null, save = true) {
+  if (to === "wtf")
+    styledLog("%cCongratulations, You found the secret theme", [
+      "!B:#0f0;!C:#f00;!PA:5px;",
+    ]);
+  if (!to) {
+    const storageTheme = getStorage("m.theme");
+    const isDefaultDark =
+      matchMedia && matchMedia("(prefers-color-scheme: dark)").matches;
+    const setTo =
+      { d: "l", l: "d" }[storageTheme] ?? (isDefaultDark ? "l" : "d");
+    to = setTo;
   }
-  theme = nowIsDark ? "l" : "d";
-  /**@type {ThemeloadEvent} */
-  const event = new Event("themeload", { cancelable: false });
-  PageLoadEventTarget.dispatchEvent(event);
+  if (save) {
+    setStorage("m.theme", to);
+  }
+  setTheme();
 }
 
 /**

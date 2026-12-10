@@ -8,6 +8,11 @@
   color: #fff;
 }
 
+:where(body.wtf),
+:where(body.wtf) * {
+  color: #f00;
+}
+
 :where(body:not(.dark)) {
   background-color: #fff;
 }
@@ -147,6 +152,39 @@ input:disabled {
 .modal-ui button,
 .modal-ui input {
   background: #fff;
+}
+
+:where(body.wtf),
+:where(body.wtf) * {
+  color: #f00;
+}
+
+body.wtf h1,
+body.wtf h2,
+body.wtf h3 {
+  background: linear-gradient(90deg, #f00, #ff0, #008000, #00f);
+  width: fit-content;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes rotate {
+  0% {
+    transform: rotateZ(0deg);
+  }
+  100% {
+    transform: rotateZ(360deg);
+  }
+}
+
+body.wtf h1:hover,
+body.wtf h2:hover,
+body.wtf h3:hover {
+  animation: rotate 1s infinite linear;
+}
+
+:where(body.wtf) {
+  background-color: #0f0;
 }
 
 @media screen and (max-width: 700px) {
