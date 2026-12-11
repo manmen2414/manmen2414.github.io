@@ -8,6 +8,7 @@
 ## コード
 1. scriptを使用 (低確率でシークレットバナーが表示・設定変更可能)
 ```html
+<!-- lib.jsの読み込みはheadのほうがいいかも？ -->
 <script src="https://mameeenn.com/banner/lib.js"></script>
 <script> window.ShowMameeenn(/* 設定 */) </script>
 ```
@@ -62,4 +63,5 @@
 ## HTML取得関数
 window内に追加される関数`GenMameeennHTML`を使用することで、バナーのHTMLを取得できます。  
 引数は`ShowMameeenn`と同じです。  
-ページの読み込みが完了してから配置する場合や、特殊なスプリクトを用いる場合はご利用ください。
+ページの読み込みが完了してから配置する場合や、特殊なスプリクトを用いる場合はご利用ください。  
+実際に私のホームページでも、テーマに合わせたバナーを配置するために用いています。
