@@ -168,6 +168,43 @@ body.wtf h3 {
   color: transparent;
 }
 
+noscript {
+  position: fixed;
+  width: min(80vw, 550px);
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #d2e3e4c0;
+  padding: 20px;
+  border: 2px solid #e66666;
+  border-radius: 10px;
+  text-align: center;
+  backdrop-filter: blur(4px);
+}
+#noscr-closed:checked + noscript {
+  display: none;
+}
+.noscr-ja {
+  color: #ff5555;
+  font-size: 150%;
+  font-weight: bold;
+}
+.noscr-en {
+  color: #ee7777;
+  font-size: 120%;
+}
+#noscr-closed {
+  display: none;
+}
+.noscr-close {
+  position: absolute;
+  right: 30px;
+  background-color: #fff;
+  padding: 5px 10px;
+  border-radius: 724px;
+  cursor: pointer;
+}
+
 @keyframes rotate {
   0% {
     transform: rotateZ(0deg);
