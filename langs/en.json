@@ -24,7 +24,7 @@
   "rightbar.exitdev": "Exit Debug",
   "index.last-change": "Last updated",
   "index.mameeenn": "Hi, I'm Mameeenn",
-  "index.mameeenn.desc": "I'M normally high school student.\nI don't think I'll have the motivation to revise this page. I will completely rebuild it someday.",
+  "index.mameeenn.desc": "I'M normally high school student.\nI've been rewriting  the homepage using nuxt now.\nIt's not at all complete yet, but you can check it out here:",
   "index.programming": "Programming",
   "index.programming.desc": "GitHub profile should give you a general idea. \nI like TypeScript better of JavaScript. Lua is for CC:Tweaked.",
   "index.hobbys": "Hobby activities",
