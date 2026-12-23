@@ -23,6 +23,7 @@
     <button id="text-copy">Copy</button>
     <button id="text-download">Download</button>
     <textarea id="text-conversion"></textarea><br>
+    <div class="small-info" id="inputed-text-info"></div>
     <table class="text-table">
         <tr>
             <th><span class="title-smaller">@tools.title.base64</span></th>
@@ -37,6 +38,13 @@
             <th>
                 <button id="text-unicode-en">@words.encode</button>
                 <button id="text-unicode-de">@words.decode</button>
+            </th>
+        </tr>
+        <tr>
+            <th><span class="title-smaller">@tools.title.uri</span></th>
+            <th>
+                <button id="text-uri-en">@words.encode</button>
+                <button id="text-uri-de">@words.decode</button>
             </th>
         </tr>
         <tr>
@@ -93,6 +101,17 @@
                 </select>
 
                 <button id="text-frame-apply">@tools.frame.apply</button>
+            </th>
+        </tr>
+        <tr>
+            <th><span class="title-smaller">@tools.title.insert</span></th>
+            <th>
+                <button id="text-insert-apply">@tools.insert.apply</button>
+                <span>@tools.insert.text1</span>
+                <input type="text" id="text-insert-value" value="\u">
+                <span>@tools.insert.text2</span>
+                <input type="number" id="text-insert-number" min="1" value="4">
+                <span>@tools.insert.text3</span>
             </th>
         </tr>
     </table>

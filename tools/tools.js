@@ -52,6 +52,12 @@ const convertFunctions = {
     this.base64Encode();
     text.val("data:text/plain;charset=utf-8;base64," + text.val());
   },
+  uriEncode() {
+    text.val(encodeURIComponent(text.val()));
+  },
+  uriDecode() {
+    text.val(decodeURIComponent(text.val()));
+  },
   sjisToUtf8() {
     const sjisDec = new TextDecoder("shift-jis");
     const utf8Dec = new TextDecoder("utf-8");
@@ -135,6 +141,19 @@ const convertFunctions = {
   frame() {
     const type = $("#text-frames").val();
     text.val(framegens[type](text.val()));
+  },
+  insert() {
+    const str = $("#text-insert-value").val();
+    const distance = parseInt($("#text-insert-number").val());
+    if (!str || distance < 1) return;
+    const val = text.val() ?? "";
+    let newVal = "";
+
+    for (let i = 0; i < val.length; i += distance) {
+      newVal += `${str}${val.slice(i, i + distance)}`;
+    }
+
+    text.val(newVal);
   },
 };
 const framegens = {
@@ -244,6 +263,24 @@ function safeJsonParse(value) {
 }
 function initTextConversion() {
   text = $("#text-conversion");
+  const info = $("#inputed-text-info");
+  function setInfo(length = 0, byte = 0) {
+    info.text(
+      getTranslate("tools.text.info")
+        .replace("@leng", `${length}`)
+        .replace("@byte", `${byte}`),
+    );
+  }
+  text.on("change", () => {
+    const val = text.val() ?? "";
+    const byte = new TextEncoder().encode(val).length;
+    setInfo(val.length, byte);
+  });
+  const translateEndFunc = () => {
+    setInfo();
+    PageLoadEventTarget.removeEventListener("translateEnd", translateEndFunc);
+  };
+  PageLoadEventTarget.addEventListener("translateEnd", translateEndFunc);
   $("#text-clear").on("click", () => {
     text.val("");
   });
@@ -279,6 +316,8 @@ function initTextConversion() {
   $("#text-base64-de").on("click", () => convertFunctions.base64Decode());
   $("#text-base64-url").on("click", () => convertFunctions.base64DataUrl());
   $("#text-sjis8-sjis").on("click", () => convertFunctions.utf8ToSjis());
+  $("#text-uri-en").on("click", () => convertFunctions.uriEncode());
+  $("#text-uri-de").on("click", () => convertFunctions.uriDecode());
   $("#text-sjis8-utf8").on("click", () => convertFunctions.sjisToUtf8());
   $("#text-reverse").on("click", () => convertFunctions.reverse());
   $("#text-shift").on("click", () => convertFunctions.unicodeShift());
@@ -286,6 +325,7 @@ function initTextConversion() {
   $("#text-replace-regex").on("click", () => convertFunctions.replace(true));
   $("#text-swap").on("click", () => convertFunctions.swap());
   $("#text-frame-apply").on("click", () => convertFunctions.frame());
+  $("#text-insert-apply").on("click", () => convertFunctions.insert());
 }
 function initNumbers() {
   /**
